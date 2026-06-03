@@ -1,0 +1,12 @@
+{
+  "name": "advanced-calculator",
+  "version": "1.0.0",
+  "description": "Advanced modular calculator with a web interface",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

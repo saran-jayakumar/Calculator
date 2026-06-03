@@ -1,0 +1,346 @@
+:root {
+    --bg-color: #1a1a2e;
+    --calc-bg: #2c3e50;
+    --display-bg: #ecf0f1;
+    --display-text: #2c3e50;
+    --history-text: #7f8c8d;
+    --btn-num-bg: #34495e;
+    --btn-num-text: white;
+    --btn-num-hover: #4e6a8e;
+    --btn-op-bg: #e67e22;
+    --btn-op-text: white;
+    --btn-op-hover: #d35400;
+    --btn-util-bg: #95a5a6;
+    --btn-util-text: #2c3e50;
+    --btn-util-hover: #7f8c8d;
+    --btn-equal-bg: #27ae60;
+    --btn-equal-text: white;
+    --btn-equal-hover: #2ecc71;
+    --btn-adv-bg: #8e44ad;
+    --btn-adv-text: white;
+    --btn-adv-hover: #9b59b6;
+    --border-color: #3e5871;
+    --top-bar-bg: rgba(44, 62, 80, 0.8);
+    --history-panel-bg: rgba(0, 0, 0, 0.2);
+    --history-text-color: #ecf0f1;
+}
+
+body.light-mode {
+    --bg-color: #f0f2f5;
+    --calc-bg: #e0e0e0;
+    --display-bg: #ffffff;
+    --display-text: #000000;
+    --history-text: #666666;
+    --btn-num-bg: #bdc3c7;
+    --btn-num-text: #000000;
+    --btn-num-hover: #aeb3b7;
+    --btn-op-bg: #f39c12;
+    --btn-op-text: #000000;
+    --btn-op-hover: #e67e22;
+    --btn-util-bg: #dcdcdc;
+    --btn-util-text: #000000;
+    --btn-util-hover: #cccccc;
+    --btn-equal-bg: #2ecc71;
+    --btn-equal-text: #000000;
+    --btn-equal-hover: #27ae60;
+    --btn-adv-bg: #bb8fce;
+    --btn-adv-text: #000000;
+    --btn-adv-hover: #a569bd;
+    --border-color: #cccccc;
+    --top-bar-bg: rgba(224, 224, 224, 0.8);
+    --history-panel-bg: rgba(255, 255, 255, 0.5);
+    --history-text-color: #333333;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s ease;
+}
+
+.history-panel {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: none;
+    background-color: var(--history-panel-bg);
+    color: var(--history-text-color);
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 300px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.history-panel.active {
+    display: block;
+}
+
+.panel-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.panel-header {
+    margin: 0;
+    font-size: 16px;
+}
+
+.clear-history-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--history-text-color);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.clear-history-btn:hover {
+    background-color: var(--btn-op-bg);
+    color: white;
+    border-color: var(--btn-op-bg);
+}
+
+.history-item {
+    font-size: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+    line-height: 1.4;
+}
+
+.history-date {
+    color: var(--history-text);
+    font-style: italic;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.theme-toggle-fixed {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background-color: var(--btn-op-bg);
+    color: var(--btn-op-text);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.theme-toggle-fixed:hover {
+    background-color: var(--btn-op-hover);
+    transform: translateY(-2px);
+}
+
+/* BMI Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--calc-bg);
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid var(--border-color);
+    color: var(--display-text);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--display-text);
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--display-text);
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--display-text);
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--display-bg);
+    color: var(--display-text);
+    box-sizing: border-box;
+}
+
+.calc-bmi-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--btn-op-bg);
+    color: var(--btn-op-text);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.calc-bmi-btn:hover {
+    background-color: var(--btn-op-hover);
+}
+
+.bmi-result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--display-text);
+}
+
+.calculator-container {
+    background-color: var(--calc-bg);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 350px;
+}
+
+.display {
+    background-color: var(--display-bg);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: right;
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+
+#history {
+    font-size: 14px;
+    color: var(--history-text);
+    height: 20px;
+    overflow: hidden;
+}
+
+#current-value {
+    font-size: 32px;
+    color: var(--display-text);
+    font-weight: bold;
+    overflow-x: auto;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.btn-num {
+    background-color: var(--btn-num-bg);
+    color: var(--btn-num-text);
+}
+.btn-num:hover {
+    background-color: var(--btn-num-hover);
+}
+
+.btn-op {
+    background-color: var(--btn-op-bg);
+    color: var(--btn-op-text);
+    font-weight: bold;
+}
+.btn-op:hover {
+    background-color: var(--btn-op-hover);
+}
+
+.btn-util {
+    background-color: var(--btn-util-bg);
+    color: var(--btn-util-text);
+}
+.btn-util:hover {
+    background-color: var(--btn-util-hover);
+}
+
+.btn-equal {
+    background-color: var(--btn-equal-bg);
+    color: var(--btn-equal-text);
+    grid-column: span 2;
+    font-weight: bold;
+}
+.btn-equal:hover {
+    background-color: var(--btn-equal-hover);
+}
+
+.advanced-ops {
+    grid-column: span 4;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+
+.btn-adv {
+    background-color: var(--btn-adv-bg);
+    color: var(--btn-adv-text);
+    font-size: 14px;
+}
+.btn-adv:hover {
+    background-color: var(--btn-adv-hover);
+}

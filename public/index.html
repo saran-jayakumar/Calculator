@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Modular Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="history-panel" id="history-panel">
+        <div class="panel-header-container">
+            <h3 class="panel-header">Calculation History</h3>
+            <button class="clear-history-btn" onclick="clearHistory()">Clear All</button>
+        </div>
+        <div id="history-list"></div>
+    </div>
+
+    <button class="theme-toggle-fixed" onclick="toggleTheme()">🌓 Theme</button>
+
+    <div class="calculator-container">
+        <div class="display">
+            <div id="history"></div>
+            <div id="current-value">0</div>
+        </div>
+        <div class="keypad">
+            <!-- Basic Controls -->
+            <button class="btn-util" onclick="clearDisplay()">C</button>
+            <button class="btn-util" onclick="deleteLast()">DEL</button>
+            <button class="btn-op" onclick="setOperation('power')">xʸ</button>
+            <button class="btn-op" onclick="setOperation('divide')">÷</button>
+
+            <button class="btn-num" onclick="appendNumber('7')">7</button>
+            <button class="btn-num" onclick="appendNumber('8')">8</button>
+            <button class="btn-num" onclick="appendNumber('9')">9</button>
+            <button class="btn-op" onclick="setOperation('multiply')">×</button>
+
+            <button class="btn-num" onclick="appendNumber('4')">4</button>
+            <button class="btn-num" onclick="appendNumber('5')">5</button>
+            <button class="btn-num" onclick="appendNumber('6')">6</button>
+            <button class="btn-op" onclick="setOperation('subtract')">−</button>
+
+            <button class="btn-num" onclick="appendNumber('1')">1</button>
+            <button class="btn-num" onclick="appendNumber('2')">2</button>
+            <button class="btn-num" onclick="appendNumber('3')">3</button>
+            <button class="btn-op" onclick="setOperation('add')">+</button>
+
+            <button class="btn-num" onclick="appendNumber('0')">0</button>
+            <button class="btn-num" onclick="appendNumber('.')">.</button>
+            <button class="btn-equal" onclick="calculate()">=</button>
+
+            <!-- Advanced Operations -->
+            <div class="advanced-ops">
+                <button class="btn-adv" onclick="executeUnary('sqrt')">√x</button>
+                <button class="btn-adv" onclick="executeUnary('sin')">sin</button>
+                <button class="btn-adv" onclick="executeUnary('cos')">cos</button>
+                <button class="btn-adv" onclick="executeUnary('tan')">tan</button>
+                <button class="btn-adv" onclick="executeUnary('log')">log</button>
+                <button class="btn-adv" onclick="executeUnary('factorial')">x!</button>
+                <button class="btn-adv" onclick="appendConstant('PI')">π</button>
+                <button class="btn-adv" onclick="appendConstant('E')">e</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
